@@ -13,4 +13,12 @@ Each group member has at least 1-2 lead roles. This means they will manage the m
 * Evaluation Lead(s): Bao
 * Documentation Lead(s): Jonas and Bao
 
+## Project Objectives
+Our main objectives
+* **Identification of Ingredients:** Identifying what type of ingredient the user has through visual perception
+* **Quantity of Ingredients:** The amount of ingredient the user contains through visual perception
+* **Recipe Suggestion:** Suggest recipes based on the quantity and type of ingredients, considering the user's abilities
+* **Step-By-Step Assistance:** Provide clear cooking instructions when needed, and adjust to the user's pacing and ability
+* **Accessible:** Voice and text assistant
+
 # Reference List
