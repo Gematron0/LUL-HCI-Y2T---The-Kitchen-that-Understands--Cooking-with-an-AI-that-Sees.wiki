@@ -13,6 +13,11 @@ Each group member has at least 1-2 lead roles. This means they will manage the m
 * Evaluation Lead(s): Bao and Aly
 * Documentation Lead(s): Jonas and Bao
 
+Each group member was assigned 2 roles (project leads), where they are in charge, with a partner, of managing and progressing through their chosen branch. Each group member listed 2 roles they wanted to lead and 1 role they didn’t want. Each group member got at least 1 of the roles they desired to manage.
+ 
+However, the group decided they needed only 1 person to manage the timelines, meetings, and overall progression (the Project Manager). The group decided by a vote.
+
+
 ## Project Objectives
 Our main objectives
 * **Identification of Ingredients:** Identifying what type of ingredient the user has through visual perception
