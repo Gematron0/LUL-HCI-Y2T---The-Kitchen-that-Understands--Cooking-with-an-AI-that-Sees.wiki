@@ -20,5 +20,3 @@ Our main objectives
 * **Recipe Suggestion:** Suggest recipes based on the quantity and type of ingredients, considering the user's abilities
 * **Step-By-Step Assistance:** Provide clear cooking instructions when needed, and adjust to the user's pacing and ability
 * **Accessible:** Voice and text assistant
-
-# Reference List
