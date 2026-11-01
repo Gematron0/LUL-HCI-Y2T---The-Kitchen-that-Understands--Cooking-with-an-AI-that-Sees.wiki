@@ -30,5 +30,10 @@
 1. ...
 
 # Next Objectives
+## 
+
 
 # Problems & Decisions
+## Week 1
+* Problem 1: Struggled to communicate or locate all group members
+* Decision 1: Persistent communication, use of GitHub Wiki and Assigning Lead Roles to everyone
