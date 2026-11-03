@@ -50,3 +50,50 @@
 - Compare both cooking conditions
 - Identify Usability problems
 - Discuss limitations and possible improvements
+
+# Milestones and Objectives
+
+## Week 1:
+- Decide on which project to choose 
+- Create Github page for simplicity in interaction
+- Create a draft of the project plan
+- Send it to the professor
+
+## Week 2:
+-  Choose 2-3 simple recipes 
+### Define the main features:
+- Ingredients recognition (Camera)
+- Recipe suggestions
+- Step by step cooking instructions
+- Test voice commands
+- Design user interface
+
+## Week 3:
+
+Build the applications interface using steamlit
+- Implement camera access using steamlit's camera input
+- Connect the application to an AI vision model
+- Implement ingredient recognition
+- Create Recipe selection logic using Python
+- Display recipe and cooking steps
+
+## Week 4 (Voice integration and refinement)
+
+- Implement text to speech for spoken cooking instructions
+- Implement Voice commands such as "next" and "repeat"
+- Connect the recognised ingredients to recipe sugesstions
+- Improve interaction for cooking
+- Test different ingredients image
+-Conduct a pilot test and fix bugs
+
+## Week 5 User testing
+
+
+
+
+
+
+
+-
+
+
