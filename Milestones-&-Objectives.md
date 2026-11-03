@@ -1,11 +1,11 @@
 # **Tools used**
 
-### Python: For analysis
-### Steamlit: an open-source Python framework that lets you turn regular Python scripts into interactive web applications without needing any front-end web development skills like HTML, CSS, or JavaScript.
+### 1-Python: For analysis
+### 2- Steamlit: an open-source Python framework that lets you turn regular Python scripts into interactive web applications without needing any front-end web development skills like HTML, CSS, or JavaScript.
 
 # **User testing**
 
-## Phase 1 (Prepration and planning):
+## Phase 1 (Preparation and planning):
 
 - Decide what on what to evaluate.
 
@@ -19,7 +19,7 @@
 
 ## Phase 2 (Participants):
 
-### Find 3-4 people preferably beginners or people with limited cooking expereince
+### Find 3-4 people preferably beginners or people with limited cooking experience
 
 - Explain to the experiement
 - Check for allergies
@@ -81,7 +81,7 @@ Build the applications interface using steamlit
 
 - Implement text to speech for spoken cooking instructions
 - Implement Voice commands such as "next" and "repeat"
-- Connect the recognised ingredients to recipe sugesstions
+- Connect the recognised ingredients to recipe suggestions
 - Improve interaction for cooking
 - Test different ingredients image
 -Conduct a pilot test and fix bugs
