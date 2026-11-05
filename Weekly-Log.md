@@ -9,29 +9,44 @@
 2. Chosen 2 roles they would like to lead
 3. Participated in project discussions
 
+**39974618**
+1. Organized and assisted in managing and setting tasks and deadlines for week 1 requirements
+2. Collaborated on the Project Plan: Milestones & Objectives
+
+**39955834**
+1. Created GitHub and Wiki
+2. Created all necessary files and components needed for each week
+3. Collaborated on the Project Plan implementation research
+
+**39605515**
+1. Organized and assisted in managing and setting tasks and deadlines for week 1 requirements
+2. Collaborated on the Project Plan: Project Plan, Weekly Log
+
+## Week 2
+
 **40004708**
 1. ...
 
 **39974618**
-1. Organized and assisted in managing and setting tasks and deadlines for week 1 requirements
+1. File Architecture: Organizing the codebase, folders and files
+2. Collaborated on the Recipe Management System
 
 **39982378**
 1. ...
 
 **39955834**
-1. Created GitHub and Wiki
-2. Created all necessary files and components needed for each week
-3. Started the Project Plan implementation research
+1. File Architecture: Organizing the codebase, folders and files
+2. Collaborated on the Recipe Management System
+3. Write up: Documentation on the Recipe Management System
 
 **39605515**
-1. Started the Project Plan write up and research
+1. Gathering Research: Existing literature, products and systems. What already exists, what is missing.
+2. Update the Weekly Log
+3. Write up: Draft the Research Section of the Report
 
 **39975029**
-1. ...
-
-# Next Objectives
-## 
-
+1. Researching the Evaluation and User Testing: What type of testing will we conduct? Target Audience? What information is required?
+2. Drafting the initial User Testing/Evaluation and gathering participants
 
 # Problems & Decisions
 ## Week 1
