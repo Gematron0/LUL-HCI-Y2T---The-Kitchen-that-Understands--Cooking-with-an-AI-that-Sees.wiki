@@ -45,8 +45,9 @@
 3. Write up: Draft the Research Section of the Report
 
 **39975029**
-1. Researching the Evaluation and User Testing: What type of testing will we conduct? Target Audience? What information is required?
-2. Drafting the initial User Testing/Evaluation and gathering participants
+1. Completed Initial User Surveys: What users already do, What users need, What systems exist?
+2. Gathered all data from User Surveys and wrote up all the results and data
+3. Set objectives for User Interviews and, further User Testing before implementation stage
 
 # Problems & Decisions
 ## Week 1
