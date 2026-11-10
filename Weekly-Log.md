@@ -32,9 +32,6 @@
 1. File Architecture: Organizing the codebase, folders and files
 2. Collaborated on the Recipe Management System
 
-**39982378**
-1. ...
-
 **39955834**
 1. File Architecture: Organizing the codebase, folders and files
 2. Collaborated on the Recipe Management System
@@ -43,7 +40,7 @@
 **39605515**
 1. Gathering Research: Existing literature, products and systems. What already exists, what is missing.
 2. Update the Weekly Log
-3. Write up: Draft the Research Section of the Report
+3. Write up: Section 1, Section 3 on the Report
 
 **39975029**
 1. Completed Initial User Surveys: What users already do, What users need, What systems exist?
