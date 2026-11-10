@@ -1,3 +1,4 @@
+# Recepy manigment system
 The recipe management system can do 4 different things
 1) Create a new recipe
 2) delete a recently
@@ -29,4 +30,23 @@ each one enters one of the 4 different modes that can be done
 2) will go to that recipe and delete that step then rename all files names one step less
 
 ## Default JSON arguments
-when creating a new step and a new recipe, some default .json text gets added. to modify what it will show by default when creating a recipe, one can go open the `RecipeJSONFileDefaults` to change it
+when creating a new step and a new recipe, some default .json text gets added. to modify what it will show by default when creating a recipe, one can go open the `RecipeJSONFileDefaults` to change it\
+
+# Search algerithem
+Searches thru a database to get recipes that follow citrin patters
+
+Parameters:
+SearchQuery (dict): a dict where
+    key: the type of search (getPossibleSearchTypes())
+    value: an array of all search queuers that should be preformed with that search
+RecipesClass (list): A OOP list of every recipe stored inside of the DB
+
+Returns:
+list: a list of RecipesID (which are inside of the RecipesClass) with the i[0] being the most likely result and i[-1] being the least likely
+
+there are 5 diffrent stages for this process
+0: check if all elements are right (so the input is a dict and also a list)
+1: look the keys in the SearchQuery and check if there all right, adding them to a list when possible
+2: looping thrue the dictinary and askin a function the search type, and the query, that function returs a set of all recepies that follow that requerments, which gets all added to a list
+3: new dict is created with every recepies ID, and set to 0, then the list of sets gets looped and each matching id will get +1 point
+4: constently find the max value and add that key to the list, the remove that key form the dict, then returns that list
