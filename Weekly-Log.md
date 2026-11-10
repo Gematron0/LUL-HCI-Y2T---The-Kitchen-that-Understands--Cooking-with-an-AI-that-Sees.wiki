@@ -25,7 +25,8 @@
 ## Week 2
 
 **40004708**
-1. ...
+1. Gathered research on already existing products and services
+2. Write up: Document with specifications of each product tailored towards our project
 
 **39974618**
 1. File Architecture: Organizing the codebase, folders and files
