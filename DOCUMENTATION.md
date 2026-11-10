@@ -45,8 +45,8 @@ Returns:
 list: a list of RecipesID (which are inside of the RecipesClass) with the i[0] being the most likely result and i[-1] being the least likely
 
 there are 5 diffrent stages for this process
-0: check if all elements are right (so the input is a dict and also a list)
-1: look the keys in the SearchQuery and check if there all right, adding them to a list when possible
-2: looping thrue the dictinary and askin a function the search type, and the query, that function returs a set of all recepies that follow that requerments, which gets all added to a list
-3: new dict is created with every recepies ID, and set to 0, then the list of sets gets looped and each matching id will get +1 point
-4: constently find the max value and add that key to the list, the remove that key form the dict, then returns that list
+0) check if all elements are right (so the input is a dict and also a list)
+1) look the keys in the SearchQuery and check if there all right, adding them to a list when possible
+2) looping thrue the dictinary and askin a function the search type, and the query, that function returs a set of all recepies that follow that requerments, which gets all added to a list
+3) new dict is created with every recepies ID, and set to 0, then the list of sets gets looped and each matching id will get +1 point
+4) constently find the max value and add that key to the list, the remove that key form the dict, then returns that list
