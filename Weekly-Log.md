@@ -47,6 +47,27 @@
 2. Gathered all data from User Surveys and wrote up all the results and data
 3. Set objectives for User Interviews and, further User Testing before implementation stage
 
+## Week 3
+**40004708**
+1. ...
+
+**39974618**
+1. Research: Design prototyping (Sketching and Reasoning)
+2. Write up: Draft of initial prototype "sketch" and reasoning
+
+**39955834**
+1. Implementation: LLM recognition of ingredients, training LLM
+2. For the Team: Created a coding tasks list
+3. Write up: Draft of Acceptance Criteria and collaborated on FR/NFR Requirements
+
+**39605515**
+1. Research: Existing products and services
+2. Write up: Collaborated on Section 3 and Section 2
+
+**39975029**
+1. Research: Existing products and services
+2. Write up: Collaborated on Section 3 and Section 2
+
 # Problems & Decisions
 ## Week 1
 * Problem 1: Struggled to communicate or locate all group members
