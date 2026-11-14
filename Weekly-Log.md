@@ -69,6 +69,7 @@
 2. Write up: Collaborated on Section 3 and Section 2
 
 # Problems & Decisions
-## Week 1
 * Problem 1: Struggled to communicate or locate all group members
 * Decision 1: Persistent communication, use of GitHub Wiki and Assigning Lead Roles to everyone
+* Problem 2: Organization issues with the group and tasks
+* Decision 2: Made weekly tasks lists for different roles
