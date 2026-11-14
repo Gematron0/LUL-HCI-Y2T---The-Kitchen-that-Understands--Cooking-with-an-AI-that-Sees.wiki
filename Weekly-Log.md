@@ -49,7 +49,7 @@
 
 ## Week 3
 **40004708**
-1. ...
+1. Completed text to speech algorithm
 
 **39974618**
 1. Research: Design prototyping (Sketching and Reasoning)
