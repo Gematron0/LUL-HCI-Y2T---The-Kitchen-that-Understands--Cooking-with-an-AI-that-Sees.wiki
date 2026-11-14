@@ -73,3 +73,5 @@
 * Decision 1: Persistent communication, use of GitHub Wiki and Assigning Lead Roles to everyone
 * Problem 2: Organization issues with the group and tasks
 * Decision 2: Made weekly tasks lists for different roles
+* Problem 3: Time constraints and Time management
+* Decision 3: Everyone was given roles to research and set milestones. Tasks were set and completed
