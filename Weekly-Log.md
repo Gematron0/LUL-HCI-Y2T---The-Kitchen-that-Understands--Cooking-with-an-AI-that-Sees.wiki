@@ -55,8 +55,11 @@
 1. Research: Design prototyping (Sketching and Reasoning)
 2. Write up: Draft of initial prototype "sketch" and reasoning
 
+**39982378**
+1. Joined the Project and Group: Catching up
+
 **39955834**
-1. Implementation: LLM recognition of ingredients, training LLM
+1. Implementation: LLM recognition of ingredients, training LLM, Fix launching issue
 2. For the Team: Created a coding tasks list
 3. Write up: Draft of Acceptance Criteria and collaborated on FR/NFR Requirements
 
