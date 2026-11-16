@@ -7,7 +7,7 @@ The main goal of this project is to develop a smart cooking assistant that helps
 Each group member has at least 1-2 lead roles. This means they will manage the main objectives and progress of their assigned branch. Each group member will assist with each branch; however, the leads will make sure their division progresses from start to finish.
 
 * Project Manager: Kate (Hamza as backup)
-* Research Lead(s): Kate and Aly
+* Research Lead(s): Kate and Wali
 * Design Lead(s): Hamza and Kate
 * Implementation Lead(s): Jonas and Hamza
 * Evaluation Lead(s): Bao and Aly
