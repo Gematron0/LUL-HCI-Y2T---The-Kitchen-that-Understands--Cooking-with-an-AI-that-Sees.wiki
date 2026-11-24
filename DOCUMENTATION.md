@@ -111,4 +111,6 @@ while True:
         if searchType == "List of allergens":
             print(results)
             UserAllergens.add(results)
+        else if searchType == "Go back a step":
+            UI.gobackastep()
 ```
