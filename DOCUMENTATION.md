@@ -117,3 +117,15 @@ while True:
         case "Go back a step":
             UI.gobackastep()
 ```
+
+
+note: if you add a new type in setVoiceCheckRequirements, make shure you go to quickSearch.py under infoExtraction and either add info extraction or atleast
+```
+case "custom step name":
+    return ""
+
+example:
+case "Go back a step":
+    return ""
+```
+returning None will make it not go back to the getNextResult() function as it assumes that it was a bug
