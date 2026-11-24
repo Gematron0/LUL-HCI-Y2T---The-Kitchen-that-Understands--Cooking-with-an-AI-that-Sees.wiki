@@ -78,7 +78,7 @@ dose a step by step process
 2) takes that text and looks for what the user probobly want to do, like what command it would wnat to run
 3) takes in the string and the return from the setVoiceCheckRequirements() and can process the string, so for example, if the person gives a "gives a list of allergeys"
 then it could do this to the users input
-'''
+```
 case "List of allergens":
     FoundItems = set()
     for item in (x.lower() for x in getAllItems.getAllAllergen(convertRecipesIntoClass.get_recipes())):
@@ -87,7 +87,7 @@ case "List of allergens":
             FoundItems.add(item)
 
         return FoundItems
-'''
+```
 4) if FoundItems returns anything append it to LatestResult and LatestInput
 
 activeVoiceDetection.areThereResults():
@@ -99,7 +99,7 @@ LatestResult is whatever processed text that came out of 3
 LatestInput is whatever was that input to get that processed output like "gives a list of allergeys"
 
 example code on how it could look like:
-'''
+```
 UserAllergens = set()
 activeVoiceDetection.setVoiceCheckRequirements(["List of allergens", "Go back a step"])
 passiveVoiceDetection.start()
@@ -111,4 +111,4 @@ while True:
         if searchType == "List of allergens":
             print(results)
             UserAllergens.add(results)
-'''
+```
