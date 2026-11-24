@@ -50,3 +50,65 @@ there are 5 diffrent stages for this process
 3) looping thrue the dictinary and askin a function the search type, and the query, that function returs a set of all recepies that follow that requerments, which gets all added to a list
 4) new dict is created with every recepies ID, and set to 0, then the list of sets gets looped and each matching id will get +1 point
 5) constently find the max value and add that key to the list, the remove that key form the dict, then returns that list
+
+# voice detection and recognition
+note: all of this workes off teh bases of your defalt microphone on your OS, make shure its set to something that works
+
+passiveVoiceDetection.start()
+startes the pasive voice detection
+it waites untill a person says "hay cookbook" and then will run the activeVoiceDetection.start()
+
+passiveVoiceDetection.stop()
+stops the passiveVoiceDetection
+
+activeVoiceDetection.start()
+records a 7 second file (command.wav) or untill it hears 1.5 seconds of silence, then sends that file to _cookUnderstandProcess()
+
+activeVoiceDetection.setVoiceCheckRequirements(["string", "another string", "ect..."])
+sets in the requierments for setVoiceCheckRequirements. when the voice gets run thrue it will return one of the items form that list that best fits what the user wants
+for example you set it to: setVoiceCheckRequirements(["gives a list of allergeys", "wants to go back to the previus step", "needs more help understanding the recepy"])
+and the user says: "i have allergeys to both soy and wheat"
+then the function will return "gives a list of allergeys"
+
+note: if setVoiceCheckRequirements is one item, the code will jsut return that one item and the AI isnt run at all
+
+activeVoiceDetection._cookUnderstandProcess()   (do not run this command in main.py, i.e., dont run it at all)
+dose a step by step process
+1) converts the command.wav file into text
+2) takes that text and looks for what the user probobly want to do, like what command it would wnat to run
+3) takes in the string and the return from the setVoiceCheckRequirements() and can process the string, so for example, if the person gives a "gives a list of allergeys"
+then it could do this to the users input
+'''
+case "List of allergens":
+    FoundItems = set()
+    for item in (x.lower() for x in getAllItems.getAllAllergen(convertRecipesIntoClass.get_recipes())):
+        logging.debug(f"comparing {item} with {CleanSentence}")
+        if f" {item} " in CleanSentence:
+            FoundItems.add(item)
+
+        return FoundItems
+'''
+4) if FoundItems returns anything append it to LatestResult and LatestInput
+
+activeVoiceDetection.areThereResults():
+returns true of false dependent on if there are resunts that need to be processed
+
+getNextResult():
+returns the LatestResult and LatestInput
+LatestResult is whatever processed text that came out of 3
+LatestInput is whatever was that input to get that processed output like "gives a list of allergeys"
+
+example code on how it could look like:
+'''
+UserAllergens = set()
+activeVoiceDetection.setVoiceCheckRequirements(["List of allergens", "Go back a step"])
+passiveVoiceDetection.start()
+
+while True:
+    time.sleep(1)
+    if activeVoiceDetection.areThereResults() == True:
+        searchType, results = activeVoiceDetection.getNextResult()
+        if searchType == "List of allergens":
+            print(results)
+            UserAllergens.add(results)
+'''
