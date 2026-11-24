@@ -106,11 +106,14 @@ passiveVoiceDetection.start()
 
 while True:
     time.sleep(1)
-    if activeVoiceDetection.areThereResults() == True:
-        searchType, results = activeVoiceDetection.getNextResult()
-        if searchType == "List of allergens":
+    if activeVoiceDetection.areThereResults() == False:
+        continue
+
+    searchType, results = activeVoiceDetection.getNextResult()
+    match searchType
+        case "List of allergens":
             print(results)
             UserAllergens.add(results)
-        else if searchType == "Go back a step":
+        case "Go back a step":
             UI.gobackastep()
 ```
