@@ -52,80 +52,194 @@ there are 5 diffrent stages for this process
 5) constently find the max value and add that key to the list, the remove that key form the dict, then returns that list
 
 # voice detection and recognition
-note: all of this workes off teh bases of your defalt microphone on your OS, make shure its set to something that works
+## setting things up
+i dont know how to enplane the code without giving the code example so hear is me coding one live and how it works
 
-passiveVoiceDetection.start()
-startes the pasive voice detection
-it waites untill a person says "hay cookbook" and then will run the activeVoiceDetection.start()
-
-passiveVoiceDetection.stop()
-stops the passiveVoiceDetection
-
-activeVoiceDetection.start()
-records a 7 second file (command.wav) or untill it hears 1.5 seconds of silence, then sends that file to _cookUnderstandProcess()
-
-activeVoiceDetection.setVoiceCheckRequirements(["string", "another string", "ect..."])
-sets in the requierments for setVoiceCheckRequirements. when the voice gets run thrue it will return one of the items form that list that best fits what the user wants
-for example you set it to: setVoiceCheckRequirements(["gives a list of allergeys", "wants to go back to the previus step", "needs more help understanding the recepy"])
-and the user says: "i have allergeys to both soy and wheat"
-then the function will return "gives a list of allergeys"
-
-note: if setVoiceCheckRequirements is one item, the code will jsut return that one item and the AI isnt run at all
-
-activeVoiceDetection._cookUnderstandProcess()   (do not run this command in main.py, i.e., dont run it at all)
-dose a step by step process
-1) converts the command.wav file into text
-2) takes that text and looks for what the user probobly want to do, like what command it would wnat to run
-3) takes in the string and the return from the setVoiceCheckRequirements() and can process the string, so for example, if the person gives a "gives a list of allergeys"
-then it could do this to the users input
 ```
-case "List of allergens":
-    FoundItems = set()
-    for item in (x.lower() for x in getAllItems.getAllAllergen(convertRecipesIntoClass.get_recipes())):
-        logging.debug(f"comparing {item} with {CleanSentence}")
-        if f" {item} " in CleanSentence:
-            FoundItems.add(item)
-
-        return FoundItems
+import Tools.VoiceModule.VoiceDetectionRunner as VDR
+    VDR.RenderMicrophone()
 ```
-4) if FoundItems returns anything append it to LatestResult and LatestInput
+this will show the ui for accessing and changing the microphone settings, probably someone needs to change it to there ui
 
-activeVoiceDetection.areThereResults():
-returns true of false dependent on if there are resunts that need to be processed
-
-getNextResult():
-returns the LatestResult and LatestInput
-LatestResult is whatever processed text that came out of 3
-LatestInput is whatever was that input to get that processed output like "gives a list of allergeys"
-
-example code on how it could look like:
+to start pasive/stop recording there is, this is the feture where saying "hay cookbook" will start active recording, this shuld be linked to a buttun action on the streamlit UI
 ```
-UserAllergens = set()
-activeVoiceDetection.setVoiceCheckRequirements(["List of allergens", "Go back a step"])
-passiveVoiceDetection.start()
+    VDR.PassiveVoiceDetect_Start()
+    VDR.PassiveVoiceDetect_End()
+```
 
-while True:
-    time.sleep(1)
-    if activeVoiceDetection.areThereResults() == False:
-        continue
+active recording happens after anyone says "hay cookbook", or uses the function
+```
+    ActiveVoiceDetect_Start()
+```
+active recording will stop (in both cases) after 10 seconds or 1 second of silents
 
-    searchType, results = activeVoiceDetection.getNextResult()
-    match searchType
+## LLM infomration
+this is only needed if you are planning to use an LLM, the LLM would like an immage, else there is no information the LLM gets, to add it add it to
+```
+    VDR.SetCurrentImage("test.png")
+```
+where the input is a string to the immage path
+
+setting up the recepy shuld also be a need, where the first input is the current recepyID, and the 2nd input is the current step the person is on
+```
+    VDR.setRecepeyAndStep(1, 1)
+```
+there are also reset functions for thows values, helpfull when transfering UI's
+
+```
+    VDR.clearCurrentImage()
+    VDR.clearRecepeyAndStep()
+```
+
+## before expection and output
+note, we need to also tell the LLM what type of output and what it should do with that output, there is the VDR.SetInterests() function which takes a list of the things you are into like the example below
+
+```
+    VDR.SetInterests(["Needing help with the recepy", "List of allergens", "Go back a step"])
+```
+there we go, we told what were intrested into, but we forgot to tell what the code shuld do with thows intrestes, so you will have to go to Tools>VoiceModule>QuickSearch.py>def infoExtraction(type, sentence: str):, and add some code behind all teh case statments, there are 3 diffrent types that you can do
+
+1) if you need to ask the LLM, just return "Ask LLM"
+2) if you need some string processing form the sentence, like getting backa list of allergens, there would be the location to do that, and return that result
+3) if the person askes to go back a step for refrence, simpley return none, (i.e., you dont need to do any string processing)
+at the end, the code shuld look something like this:
+```
+def infoExtraction(type, sentence: str):
+
+    CleanSentence = re.sub(r"[^\w\s]", "", sentence.lower())
+
+    match type:
+        case None:
+            return None
+
+        case "Needing help with the recepy":
+            return "Ask LLM"
+
         case "List of allergens":
-            print(results)
-            UserAllergens.add(results)
+            FoundItems = set()
+            allergens = getAllItems.getAllAllergen(
+                convertRecipesIntoClass.get_recipes()
+            )
+
+            for item in allergens:
+                item = item.lower().strip()
+
+                # Match complete words, including multi-word allergens.
+                pattern = rf"(?<!\w){re.escape(item)}(?!\w)"
+
+                logging.debug(
+                    f"Comparing allergen '{item}' " f"with sentence '{CleanSentence}'"
+                )
+
+                if re.search(pattern, CleanSentence):
+                    FoundItems.add(item)
+
+            logging.info(f"Found allergens: {FoundItems}")
+            return FoundItems
+
         case "Go back a step":
-            UI.gobackastep()
+            return None
+
+        case _:
+            logging.warning(f"Unknown extraction type: {type}")
+            return None
 ```
 
+now that the code know what it shuld do in each case, now we can get all the outputs from the code, as processing takes a long time, it can be that the output is not there immideyetly hence why its implemented like this below
 
-note: if you add a new type in setVoiceCheckRequirements, make shure you go to quickSearch.py under infoExtraction and either add info extraction or atleast
-```
-case "custom step name":
-    return ""
+## outputs
+hear is some code for the outputs
+you can ask VDR.GetNextOutputQueElement() if there is an output, if there is none, it will retrun none, if you do get an output, you get two things
+1) what type it is for VDR.SetInterests() (so in my example either "Needing help with the recepy", "List of allergens" or "Go back a step")
+2) the output from that you made in Tools>VoiceModule>QuickSearch.py>def infoExtraction(type, sentence: str):
+so an exaple of setting this up would be
 
-example:
-case "Go back a step":
-    return ""
 ```
-returning None will make it not go back to the getNextResult() function as it assumes that it was a bug
+    while True:
+        result = VDR.GetNextOutputQueElement()
+        if result is not None:
+            intent, responce = result
+
+            if intent == "Needing help with the recepy":
+                textToSpeech.TextToSpeech(responce)
+                textToSpeech.PlayAudio()
+            elif intent == "List of allergens":
+                logging.info(
+                    f"hear is the list of allergens the person has: {result}")
+            elif intent == "Go back a step":
+                # i dont know some function in the UI that goes back a single step
+```
+
+## compleated code
+hear is a simple compleated code of everything
+
+in main.py (or whereever you ui is)
+
+```
+    VDR.RenderMicrophone()
+    VDR.PassiveVoiceDetect_Start()
+    VDR.SetCurrentImage("test.png")
+    VDR.setRecepeyAndStep(1, 1)
+
+    VDR.SetInterests(["Needing help with the recepy",
+                     "List of allergens", "Go back a step"])
+
+    while True:
+        result = VDR.GetNextOutputQueElement()
+        if result is not None:
+            intent, responce = result
+
+            if intent == "Needing help with the recepy":
+                textToSpeech.TextToSpeech(responce)
+                textToSpeech.PlayAudio()
+            elif intent == "List of allergens":
+                logging.info(
+                    f"hear is the list of allergens the person has: {result}")
+            elif intent == "Go back a step":
+                # i dont know some function in the UI that goes back a single step
+```
+
+in Tools>VoiceModule>QuickSearch.py>def infoExtraction(type, sentence: str):
+```
+def infoExtraction(type, sentence: str):
+
+    CleanSentence = re.sub(r"[^\w\s]", "", sentence.lower())
+
+    match type:
+        case None:
+            return None
+
+        case "Needing help with the recepy":
+            return "Ask LLM"
+
+        case "List of allergens":
+            FoundItems = set()
+            allergens = getAllItems.getAllAllergen(
+                convertRecipesIntoClass.get_recipes()
+            )
+
+            for item in allergens:
+                item = item.lower().strip()
+
+                # Match complete words, including multi-word allergens.
+                pattern = rf"(?<!\w){re.escape(item)}(?!\w)"
+
+                logging.debug(
+                    f"Comparing allergen '{item}' " f"with sentence '{CleanSentence}'"
+                )
+
+                if re.search(pattern, CleanSentence):
+                    FoundItems.add(item)
+
+            logging.info(f"Found allergens: {FoundItems}")
+            return FoundItems
+
+        case "Go back a step":
+            return None
+
+        case _:
+            logging.warning(f"Unknown extraction type: {type}")
+            return None
+```
+
+and with that, you have a fully funtining system on haveing everything working with one another
