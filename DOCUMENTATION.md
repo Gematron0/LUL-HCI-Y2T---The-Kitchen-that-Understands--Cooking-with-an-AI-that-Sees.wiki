@@ -243,5 +243,120 @@ def infoExtraction(type, sentence: str):
             logging.warning(f"Unknown extraction type: {type}")
             return None
 ```
+# User settings page
+this is the page where the person picks the microphone, speaker and camera, sets the volumes and turns the voice commands on or off (made after the discord voice and video settings). the code is in `UI/UserSettings.py`
+
+## setting things up
+```
+    import UI.UserSettings as UserSettings
+    UserSettings.page(Current=1, Total=3, OnBack=None, OnNext=None, OnSkip=None)
+```
+this draws the page. Current and Total are only for the dots at the bottom (page 1 of 3), OnBack, OnNext and OnSkip are functions that run when the button is pressed, before the page is drawn again. if you dont give OnNext, the Next button just does `st.session_state.step += 1`, Skip does the same as OnNext when it has no function of its own, and Back is grey when there is no OnBack
+
+the 3 buttons have the keys `settings-back`, `settings-skip` and `settings-next`, so they dont clash with the `next-button` and `back-button` of the cookbook
+
+## reading what the person picked
+you dont need the page to be open for this, if the person never opened it you just get the defaults. everything is saved per browser tab, so 2 people on 2 tabs dont mix
+```
+    UserSettings.get_settings()
+    UserSettings.voice_commands_on()
+    UserSettings.assistant_volume()
+    UserSettings.get_status()
+```
+1) `get_settings()` gives a dict with `mic_id`, `speaker_id`, `camera_id` (the id of the device in the browser, "default" is the device of the system), `mic_label`, `speaker_label`, `camera_label`, `mic_volume`, `speaker_volume`, `assistant_volume` (0 to 100) and `voice_commands` (True or False)
+2) `voice_commands_on()` is True only if the person switched "Enable voice commands" on
+3) `assistant_volume()` is a number from 0 to 1, speaker volume times assistant volume
+4) `get_status()` gives the permission of the microphone ("prompt", "granted", "denied", "unsupported" or "insecure"), the result of the microphone test and the devices the browser found
+
+## linking it to the voice detection
+the voice commands are OFF until the person turns the switch on, so before you start the microphone in your UI ask the switch first
+```
+    if UserSettings.voice_commands_on():
+        VDR.SetInterests(["Needing help with the recepy", "List of allergens", "Go back a step"])
+        VDR.RenderMicrophone()
+        VDR.PassiveVoiceDetect_Start()
+    else:
+        VDR.PassiveVoiceDetect_End()
+```
+this is what `voice_panel()` in `UI/StartupLoadingUI2.py` does
+
+## volume of the spoken sentences
+if your screen speaks, add one line between making the sound and playing it
+```
+    textToSpeech.TextToSpeech(text, "speech.wav")
+    UserSettings.apply_volume("speech.wav")
+    textToSpeech.PlayAudio("speech.wav")
+```
+it changes the file to the volume the person set (speaker volume times assistant volume), with the default settings that is 60%. only 16 bit wav files work (that is what piper makes), any other file is left alone and a problem with the file is only logged, so it will never crash your UI. the warning system already does this, the other screens can add it when they want
+
+# Warning system
+shows warnings while the person is cooking (boiling water, raw food, hot pan or oil, allergens, a timer that is done, knife) and says the worst one out loud. the code is in `UI/WarningPanel.py` and the logic behind it is in `Tools/warningSystem.py`
+
+## setting things up
+in main.py (or whereever you ui is)
+```
+    WarningTop = st.container()   # make this BEFORE the cooking screen, so the warnings are on top
+    UI_page.main()                # the cooking screen
+    WarningPanel.Run(WarningTop)  # call this AFTER the cooking screen
+```
+`Run` does nothing as long as the cookbook page is not open, so it is safe to always call it
+
+## what it reads
+it reads these from `st.session_state` (the cooking screen already sets them)
+1) `AllRecipes` and `RecipeKeys`, the recipes and the name to id dict
+2) `recipe`, the name of the recipe that is open
+3) `recipe_step`, the step the person is on (0 is the first step)
+4) `avoid`, the list of allergens the person has
+
+so you dont have to tell the warning system anything. if a voice command (or anything else) changes `recipe`, `recipe_step` or `avoid`, the warnings follow by themselves
+
+## what it gives back
+`st.session_state.KitchenShown` is the list of warnings that are on the screen right now, newest first. every warning has
+1) `Code` (like "boiling_water") and `Title`, `Message` for the text on the screen
+2) `Severity`, one of INFO, WARNING or CRITICAL
+3) `Source`, one of "image" (the camera), "timer", "step" or "recipe"
+4) `ShouldSpeak` and `SpokenMessage`, only the worst warning is spoken and only from WARNING and up
+
+the engine itself is `st.session_state.KitchenWarner` (`SetUserAllergens`, `StartRecipe`, `StartStep`, `Update`), you normally dont need it
+
+# Showing found recipes
+shows the recipes that the search found as cards, with the allergens and a button "Open this recipe". the code is in `UI/RecipeResults.py`
+```
+    import UI.RecipeResults as RecipeResults
+    opened = RecipeResults.DisplayRecipes(RecipeIDs, st.session_state.AllRecipes, AvoidAllergens=st.session_state.get("avoid", []))
+```
+
+Parameters:
+RecipeIDs (list): recipe IDs with i[0] the most likely match (what the search gives back)
+RecipesClass (list): every Recipes object (the AllRecipes of the app)
+AvoidAllergens (list): recipes with one of these allergens are hidden, the person sees a line that says which ones were hidden
+MaxResults (int): how many recipes are shown at first, "Show more" adds this many again
+Ranked (bool): False when nothing was searched (then nobody gets the "Best match" label)
+Key (str): only needed if you use the function twice on the same page
+ShowOpenButton (bool): False means only show the recipes, without the button
+OnOpen (function): called as OnOpen(recipe_id) when a button is pressed, BEFORE the page runs again. use it to change widgets (like the recipe selectbox), that is not possible later in the same run
+
+Returns:
+int or None: the ID of the recipe whose "Open this recipe" button was pressed in this run, else None
+
+it uses expanders, so it can not be called inside of another `st.expander`. if you only need the filtering and no drawing there is `RecipeResults.PickRecipes(RecipeIDs, RecipesClass, AvoidAllergens)`, it gives back (recipes to show, recipes hidden because of an allergy, IDs that dont exist)
+
+# Timers
+more than one timer at the same time, the code is in `Tools/timers.py`. every browser tab has its own timers
+```
+    import Tools.timers as timers
+    pasta = timers.create_timer(10, "minutes", "Pasta")
+    timers.add_time(pasta, 2, "minutes")
+    timers.time_left(pasta)
+    timers.cancel_timer(pasta)
+```
+1) `create_timer(Amount, Unit="seconds", Name=None, TimerId=None)` makes a timer and gives back its id. Unit is "seconds", "minutes" or "hours" (also s, min and h work)
+2) `add_time(TimerId, Amount, Unit)` makes a timer longer
+3) `cancel_timer(TimerId)` stops it, gives back True if it existed
+4) `time_left(TimerId)` is the seconds that are left (0 if it is done or does not exist)
+5) `get_timer(TimerId)` and `list_timers()` give `{"id", "name", "left"}`, the timer that runs out first is on top
+6) `check_timers()` gives back a list like "Pasta is done!" for every timer that just ran out, and removes those timers. call it once in a while (the cooking screen does it every second)
+
+the cooking screen names its timers "Step 1", "Step 2" and so on, and the warning system stays quiet about a step that already has a timer
 
 and with that, you have a fully funtining system on haveing everything working with one another
