@@ -157,7 +157,7 @@ so an exaple of setting this up would be
 ```
     while True:
         result = VDR.GetNextOutputQueElement()
-        time.sleep(5) # this is needed else your ui dosent have time to update stuff in the background
+        time.sleep(5) # this is needed else your ui dosent have time to update stuff in the background (dose not have to be 5secondes, 1second suffices)
         if result is not None:
             intent, responce = result
 
@@ -187,7 +187,7 @@ in main.py (or whereever you ui is)
 
     while True:
         result = VDR.GetNextOutputQueElement()
-        time.sleep(5) # this is needed else your ui dosent have time to update stuff in the background
+        time.sleep(5) # this is needed else your ui dosent have time to update stuff in the background (dose not have to be 5secondes, 1second suffices)
         if result is not None:
             intent, responce = result
 
