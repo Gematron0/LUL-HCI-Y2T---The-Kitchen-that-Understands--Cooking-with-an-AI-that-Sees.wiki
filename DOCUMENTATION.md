@@ -279,7 +279,7 @@ the voice commands are ON by default, can be switched off, so before you start t
     else:
         VDR.PassiveVoiceDetect_End()
 ```
-this is what `voice_panel()` in `UI/StartupLoadingUI2.py` does
+this is what `voice_panel()` in `UI/StartupLoadingUI3.py` does
 
 ## volume of the spoken sentences
 if your screen speaks, add one line between making the sound and playing it
