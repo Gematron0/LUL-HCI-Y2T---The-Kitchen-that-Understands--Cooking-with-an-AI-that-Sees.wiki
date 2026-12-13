@@ -267,6 +267,7 @@ you dont need the page to be open for this, if the person never opened it you ju
 2) `voice_commands_on()` is True only if the person switched "Enable voice commands" on
 3) `assistant_volume()` is a number from 0 to 1, speaker volume times assistant volume
 4) `get_status()` gives the permission of the microphone ("prompt", "granted", "denied", "unsupported" or "insecure"), the result of the microphone test and the devices the browser found
+5) `mic_constraint()` and `camera_constraint()` give what you put in `media_stream_constraints` of streamlit_webrtc (`True` = default device, else the device the person picked)
 
 ## linking it to the voice detection
 the voice commands are OFF until the person turns the switch on, so before you start the microphone in your UI ask the switch first
