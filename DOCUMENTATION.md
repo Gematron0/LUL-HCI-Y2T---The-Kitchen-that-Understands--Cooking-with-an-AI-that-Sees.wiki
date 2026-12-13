@@ -270,7 +270,7 @@ you dont need the page to be open for this, if the person never opened it you ju
 5) `mic_constraint()` and `camera_constraint()` give what you put in `media_stream_constraints` of streamlit_webrtc (`True` = default device, else the device the person picked)
 
 ## linking it to the voice detection
-the voice commands are OFF until the person turns the switch on, so before you start the microphone in your UI ask the switch first
+the voice commands are ON by default, can be switched off, so before you start the microphone in your UI ask the switch first
 ```
     if UserSettings.voice_commands_on():
         VDR.SetInterests(["Needing help with the recepy", "List of allergens", "Go back a step"])
