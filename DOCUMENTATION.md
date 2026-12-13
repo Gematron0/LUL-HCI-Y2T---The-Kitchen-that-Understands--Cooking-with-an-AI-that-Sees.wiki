@@ -264,7 +264,7 @@ you dont need the page to be open for this, if the person never opened it you ju
     UserSettings.get_status()
 ```
 1) `get_settings()` gives a dict with `mic_id`, `speaker_id`, `camera_id` (the id of the device in the browser, "default" is the device of the system), `mic_label`, `speaker_label`, `camera_label`, `mic_volume`, `speaker_volume`, `assistant_volume` (0 to 100) and `voice_commands` (True or False)
-2) `voice_commands_on()` is True only if the person switched "Enable voice commands" on
+2) `voice_commands_on()` is True when "Enable voice commands" is on. it is ON by default, the person can switch it off
 3) `assistant_volume()` is a number from 0 to 1, speaker volume times assistant volume
 4) `get_status()` gives the permission of the microphone ("prompt", "granted", "denied", "unsupported" or "insecure"), the result of the microphone test and the devices the browser found
 5) `mic_constraint()` and `camera_constraint()` give what you put in `media_stream_constraints` of streamlit_webrtc (`True` = default device, else the device the person picked)
@@ -291,16 +291,15 @@ if your screen speaks, add one line between making the sound and playing it
 it changes the file to the volume the person set (speaker volume times assistant volume), with the default settings that is 60%. only 16 bit wav files work (that is what piper makes), any other file is left alone and a problem with the file is only logged, so it will never crash your UI. the warning system already does this, the other screens can add it when they want
 
 # Warning system
-shows warnings while the person is cooking (boiling water, raw food, hot pan or oil, allergens, a timer that is done, knife) and says the worst one out loud. the code is in `UI/WarningPanel.py` and the logic behind it is in `Tools/warningSystem.py`
+shows warnings while the person is cooking (boiling water, raw food, hot pan or oil, allergens, a timer that is done, knife) and says the worst one out loud. the code is in `UI/WarningPanel.py` and the logic behind it is in `Tools/warningSystem.py`. 
 
 ## setting things up
-in main.py (or whereever you ui is)
+the cooking screen (`cookbook_page()` in `UI/StartupLoadingUI3.py`) already calls the warning panel itself, so you dont have to add anything in main.py. if main.py calls `WarningPanel.Run` too, every warning is shown 2 times
+if you make another screen that needs the warnings, call this once on it
 ```
-    WarningTop = st.container()   # make this BEFORE the cooking screen, so the warnings are on top
-    UI_page.main()                # the cooking screen
-    WarningPanel.Run(WarningTop)  # call this AFTER the cooking screen
+    WarningPanel.Run(st.container())   # call this AFTER the screen was drawn
 ```
-`Run` does nothing as long as the cookbook page is not open, so it is safe to always call it
+`Run` does nothing as long as no recipe is open
 
 ## what it reads
 it reads these from `st.session_state` (the cooking screen already sets them)
@@ -359,5 +358,7 @@ more than one timer at the same time, the code is in `Tools/timers.py`. every br
 6) `check_timers()` gives back a list like "Pasta is done!" for every timer that just ran out, and removes those timers. call it once in a while (the cooking screen does it every second)
 
 the cooking screen names its timers "Step 1", "Step 2" and so on, and the warning system stays quiet about a step that already has a timer
+
+the cooking screen also has a button "Start 10 min timer for this step". the time is read from the text of the step: `warningSystem.StepTimerDuration(StepText, NextStepText=None)` gives back `(min, max)` seconds, or None if the step has no time. for a range like "1 to 2 hours" the shorter time is used. one click makes the timer "Step N", a second click on the same step does not make another one
 
 and with that, you have a fully funtining system on haveing everything working with one another
