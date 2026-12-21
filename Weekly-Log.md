@@ -85,6 +85,7 @@
 2. Fix code to run on lab machine
 3. Assist the group with backend and UI integration
 4. Write up complete code documentation on the Wiki
+5. made UI for the startup when all of the LLM's are being downloded and tested
 
 **39975029**
 1. Timers: per-step timer button, own timer, spoken alert when a timer ends
@@ -102,6 +103,8 @@
 **39955834**
 1. Searching ingredients and recipe UI integration and implementation
 2. Completing the remaining missing coding implementation and connections to UI
+3. Rewriten alot of code so that the app can be ran off of a website so that user testing would not need to downlode a 9 GB app
+4. made all of the UI elements form other people be able to talk to each other (i.e., make the back and go forward buttun work)
 
 **39605515**
 1. Completed second sketch prototype based on feedback
